@@ -1,5 +1,5 @@
 {
-  "name": "my-turborepo",
+  "name": "eidra-take-home-test",
   "private": true,
   "scripts": {
     "build": "turbo run build",
