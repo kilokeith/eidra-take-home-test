@@ -1,20 +1,25 @@
 {
-  "name": "with-tailwind",
+  "name": "eidra-takehome-test-monorepo",
+  "version": "1.0.0",
+  "description": "A monorepo for the Eidra take-home test",
+  "author": "Keith Hoffmann <hi@keith.work>",
   "private": true,
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
-    "check-types": "turbo run check-types",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    "format": "turbo run format",
+    "ui": "pnpm --filter @repo/ui ui",
+    "check-types": "turbo run check-types"
   },
   "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^6.0.0",
     "prettier": "^3.6.0",
     "prettier-plugin-tailwindcss": "^0.7.1",
     "turbo": "^2.6.1"
   },
   "packageManager": "pnpm@10.19.0",
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   }
 }

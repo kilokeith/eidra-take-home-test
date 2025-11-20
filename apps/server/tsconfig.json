@@ -1,0 +1,12 @@
+{
+  "extends": "@repo/typescript-config/nodejs.json",
+  "compilerOptions": {
+    "plugins": [],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@root/*": ["./*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", "next-env.d.ts", "next.config.ts", ".next/types/**/*.ts", "@repo/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}
