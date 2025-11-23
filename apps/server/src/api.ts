@@ -1,23 +1,33 @@
+import { API_BASE_URL } from "@/data/constants";
+import { lruCacheMiddleware } from "@/lib/cache";
 import { Hono } from "hono";
 import { proxy } from "hono/proxy";
 
 const apiRouter = new Hono();
 
-// API base URL and routes
-export const apiBaseUrl = "https://work-test-web-2024-eze6j4scpq-lz.a.run.app/api";
 // api routes with parameters
 export const apiRoutes = {
-  restaurant: (id: string) => `${apiBaseUrl}/restaurants/${id}`,
-  restaurants: () => `${apiBaseUrl}/restaurants`,
-  filter: (id: string) => `${apiBaseUrl}/filters/${id}`,
-  filters: () => `${apiBaseUrl}/filters`,
-  open: (id: string) => `${apiBaseUrl}/open/${id}`,
-  priceRange: (id: string) => `${apiBaseUrl}/price-range/${id}`,
+  restaurant: (id: string) => `${API_BASE_URL}/restaurants/${id}`,
+  restaurants: () => `${API_BASE_URL}/restaurants`,
+  filter: (id: string) => `${API_BASE_URL}/filter/${id}`,
+  filters: () => `${API_BASE_URL}/filter`,
+  open: (id: string) => `${API_BASE_URL}/open/${id}`,
+  priceRange: (id: string) => `${API_BASE_URL}/price-range/${id}`,
 };
+
+// apiRouter.get(
+//   "/restaurants",
+//   cache({
+//     cacheName: "api-cache",
+//     cacheControl: `max-age=${5 * 60 * 1000}`,
+//     cacheableStatusCodes: [200],
+//   }),
+// );
+apiRouter.use("*", lruCacheMiddleware);
 
 apiRouter.get("/", (c) => c.json({ message: "API is running" }));
 
-apiRouter.get("/restaurant/:id", (c) => {
+apiRouter.get("/restaurants/:id", (c) => {
   return proxy(apiRoutes.restaurant(c.req.param("id")));
 });
 
@@ -29,7 +39,7 @@ apiRouter.get("/filter/:id", (c) => {
   return proxy(apiRoutes.filter(c.req.param("id")));
 });
 
-apiRouter.get("/filters", (c) => {
+apiRouter.get("/filter", (c) => {
   return proxy(apiRoutes.filters());
 });
 

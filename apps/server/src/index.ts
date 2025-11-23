@@ -1,6 +1,7 @@
 import { apiRouter } from "@/api";
 import { logger } from "@/lib/logger";
-import { serve, type HttpBindings } from "@hono/node-server";
+import { staticRouter } from "@/static";
+import { type HttpBindings, serve } from "@hono/node-server";
 import { Hono } from "hono";
 
 // pass on node.js http bindings to hono app
@@ -19,6 +20,7 @@ app.use(logger());
 // hono http routes
 app.get("/", (c) => c.text("Hello Hono!"));
 app.route("/api", apiRouter);
+app.route("/static", staticRouter);
 
 // serve hono app to node.js server
 const server = serve({
