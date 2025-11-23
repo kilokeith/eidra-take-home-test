@@ -14,7 +14,8 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.19.6",
-    "hono": "^4.10.6"
+    "hono": "^4.10.6",
+    "lru-cache": "^11.2.2"
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^15.4.6",

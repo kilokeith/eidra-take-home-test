@@ -7,8 +7,7 @@
       }
     ],
     "paths": {
-      "@/*": ["./app/*"],
-      "@root/*": ["./*"]
+      "@/*": ["./*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", "next-env.d.ts", "next.config.ts", ".next/types/**/*.ts", "@repo/types/**/*.ts"],
